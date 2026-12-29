@@ -40,6 +40,26 @@
    "miza": 5.0,
    "rez": null,
    "retur": null
+  },
+  {
+   "id": 651086012082,
+   "meci": "Barnsley – Burton",
+   "liga": "England League 1",
+   "data": 1798573500000,
+   "tip": "1",
+   "L": null,
+   "c": 1.77,
+   "casa": "Unibet",
+   "t": "Barnsley câștigă",
+   "p": 0.589,
+   "pc": 0.589,
+   "profi": 2,
+   "ev": 1.043,
+   "ziua": "2026-12-29",
+   "pus": 1798535111085,
+   "miza": 5.0,
+   "rez": null,
+   "retur": null
   }
  ],
  "salut": true,
