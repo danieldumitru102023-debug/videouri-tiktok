@@ -1,4 +1,4 @@
-"""Robotul de pe bursa: pariuri VIRTUALE (100 lei de joaca), niciun ban real.
+"""Robotul de pe bursa: pariuri VIRTUALE (100 de lire de joaca), niciun ban real.
 Compara cotele de pe bursa SX Bet (dupa comision) cu sansa robotului si anunta pe telefon prin ntfy."""
 import json, math, os, statistics as st, sys, time, urllib.request, zoneinfo, datetime as dt
 D = os.path.dirname(os.path.abspath(__file__)); API = 'https://footballoddsapi.com/v1/'; RHO = -0.03999999999999987
@@ -65,7 +65,7 @@ def sansa_xg(M, tip, L):
     return w / (w + l)
 
 r = lambda x: f'{x:g}'.replace('.', ',')
-lei = lambda x: f'{x:.2f}'.replace('.', ',')
+lei = lambda x: '£' + f'{x:.2f}'.replace('.', ',')
 
 def piete(o):
     """{(linie, tipuri): cote}"""
@@ -128,7 +128,7 @@ def joaca(R, F, log, acum):
     p = f"{D}/{R['fis']}"; S = json.load(open(p)) if os.path.exists(p) else {'start': 100, 'pariuri': []}; vechi = json.dumps(S)
     azi = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'); B = S['pariuri']; N = R['nume']
     bani = lambda: round(S['start'] + sum(b['retur'] - b['miza'] for b in B if b['rez']), 2)
-    if not S.get('salut') and '--proba' not in sys.argv: S['salut'] = anunta(f"{R['em']} {R['salut']}", 'Are 100 de lei virtuali. Te anunț când pune un pariu și când iese rezultatul.')
+    if not S.get('salut') and '--proba' not in sys.argv: S['salut'] = anunta(f"{R['em']} {R['salut']}", 'Are £100 virtuale. Te anunț când pune un pariu și când iese rezultatul.')
     # 1. rezultate
     for b in [b for b in B if not b['rez'] and acum > b['data'] + 105 * 60e3]:
         z = dt.datetime.fromtimestamp(b['data'] / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
@@ -141,8 +141,8 @@ def joaca(R, F, log, acum):
         elif acum > b['data'] + 3 * 864e5: s = 0; b['scor'] = 'nejucat'
         else: continue
         b['rez'] = {1: 'castigat', 0: 'retur', -1: 'pierdut'}[s]; b['retur'] = round(b['miza'] * (b['c'] if s > 0 else 1 - abs(s)), 2)
-        cap = {1: f"✅ Câștigat! +{lei(b['retur'] - b['miza'])} lei", 0: '↩️ Banii înapoi', -1: f"❌ Pierdut, −{lei(b['miza'])} lei"}[s]
-        anunta(cap, f"{b['meci']} {b['scor']}\n{b['t']}, cota {r(b['c'])}\n{R['em']} {N}: are {lei(bani())} lei virtuali")
+        cap = {1: f"✅ Câștigat! +{lei(b['retur'] - b['miza'])}", 0: '↩️ Banii înapoi', -1: f"❌ Pierdut, −{lei(b['miza'])}"}[s]
+        anunta(cap, f"{b['meci']} {b['scor']}\n{b['t']}, cota {r(b['c'])}\n{R['em']} {N}: are {lei(bani())} virtuale")
     # 2. pariuri noi
     A = []
     for f in F:
@@ -161,7 +161,7 @@ def joaca(R, F, log, acum):
         if m < 1 or m > liber: break
         x.update(ziua=azi, pus=int(acum), miza=m, rez=None, retur=None); B.append(x)
         ora = dt.datetime.fromtimestamp(x['data'] / 1000, zoneinfo.ZoneInfo('Europe/London')).strftime('%d.%m, ora %H:%M')
-        anunta(f"{R['em']} Am pus {lei(m)} lei virtuali", f"{x['meci']} ({ora})\n{x['t']}, cota {r(x['c'])} {'la ' + x['casa'] if x.get('casa') else 'pe bursă'}\nȘansa: {round(100 * x['p'])}%. {N}")
+        anunta(f"{R['em']} Am pus {lei(m)} virtuale", f"{x['meci']} ({ora})\n{x['t']}, cota {r(x['c'])} {'la ' + x['casa'] if x.get('casa') else 'pe bursă'}\nȘansa: {round(100 * x['p'])}%. {N}")
     S['bani'] = bani(); json.dump(S, open(p, 'w'), ensure_ascii=False, indent=1); return vechi != json.dumps(S)
 
 def main():
