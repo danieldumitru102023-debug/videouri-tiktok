@@ -1,105 +1,196 @@
 {
- "la": 1798502981759,
+ "la": 1798503420908,
  "meciuri": 655,
- "pe_bursa": 155,
+ "pe_bursa": 151,
  "cu_xg": 45,
- "verificate": 1534,
- "top": [
-  [
-   "Everton – Manchester City",
-   "Everton câștigă",
-   5.59,
-   0.207,
-   0.181,
-   1.154
-  ],
-  [
-   "Everton – Manchester City",
-   "Everton cu handicap 0",
-   4.29,
-   0.261,
-   0.222,
-   1.121
-  ],
-  [
-   "West Bromwich – Preston",
-   "Peste 4 goluri",
-   5.59,
-   0.2,
-   0.169,
-   1.119
-  ],
-  [
-   "Bristol City – Stoke",
-   "Bristol City cu handicap -1",
-   7.02,
-   0.159,
-   0.132,
-   1.117
-  ],
-  [
-   "West Bromwich – Preston",
-   "Peste 4,5 goluri",
-   6.61,
-   0.164,
-   0.138,
-   1.081
-  ],
-  [
-   "Burnley – Lincoln",
-   "Lincoln câștigă",
-   3.5,
-   0.309,
-   0.291,
-   1.081
-  ],
-  [
-   "Bristol City – Stoke",
-   "Bristol City cu handicap -1,5",
-   8.62,
-   0.125,
-   0.104,
-   1.078
-  ],
-  [
-   "West Bromwich – Preston",
-   "Peste 3,5 goluri",
-   3.24,
-   0.331,
-   0.3,
-   1.073
-  ],
-  [
-   "Norwich – Charlton",
-   "Charlton câștigă",
-   6.2,
-   0.173,
-   0.153,
-   1.072
-  ],
-  [
-   "Swansea – QPR",
-   "QPR câștigă",
-   3.51,
-   0.304,
-   0.281,
-   1.068
-  ],
-  [
-   "Bristol City – Stoke",
-   "Bristol City câștigă",
-   3.27,
-   0.327,
-   0.302,
-   1.068
-  ],
-  [
-   "Everton – Manchester City",
-   "Everton cu handicap +0,5",
-   2.45,
-   0.434,
-   0.4,
-   1.065
+ "Bursa": {
+  "verificate": 1324,
+  "top": [
+   [
+    "Everton – Manchester City",
+    "Everton câștigă",
+    5.51,
+    0.207,
+    0.181,
+    1.138,
+    null
+   ],
+   [
+    "Everton – Manchester City",
+    "Everton cu handicap 0",
+    4.29,
+    0.261,
+    0.222,
+    1.121,
+    null
+   ],
+   [
+    "West Bromwich – Preston",
+    "Peste 4 goluri",
+    5.59,
+    0.2,
+    0.169,
+    1.119,
+    null
+   ],
+   [
+    "Bristol City – Stoke",
+    "Bristol City cu handicap -1",
+    6.84,
+    0.159,
+    0.132,
+    1.088,
+    null
+   ],
+   [
+    "West Bromwich – Preston",
+    "Peste 4,5 goluri",
+    6.61,
+    0.164,
+    0.138,
+    1.081,
+    null
+   ],
+   [
+    "Swansea – QPR",
+    "QPR câștigă",
+    3.51,
+    0.304,
+    0.281,
+    1.068,
+    null
+   ],
+   [
+    "West Bromwich – Preston",
+    "Peste 3,5 goluri",
+    3.23,
+    0.331,
+    0.3,
+    1.068,
+    null
+   ],
+   [
+    "Bristol City – Stoke",
+    "Bristol City câștigă",
+    3.26,
+    0.327,
+    0.302,
+    1.064,
+    null
+   ],
+   [
+    "Everton – Manchester City",
+    "Everton cu handicap +0,5",
+    2.44,
+    0.434,
+    0.4,
+    1.058,
+    null
+   ],
+   [
+    "Everton – Manchester City",
+    "Everton cu handicap +1",
+    1.86,
+    0.565,
+    0.524,
+    1.054,
+    null
+   ]
   ]
- ]
+ },
+ "Cu profesioniștii": {
+  "verificate": 662,
+  "top": [
+   [
+    "Swindon – Exeter",
+    "Egal",
+    3.4,
+    0.299,
+    0.299,
+    1.017,
+    "bet365"
+   ],
+   [
+    "Wimbledon – Luton",
+    "Luton câștigă",
+    1.57,
+    0.647,
+    0.647,
+    1.015,
+    "Unibet"
+   ],
+   [
+    "Melbourne Victory – Wellington Phoenix",
+    "Sub 2,5 goluri",
+    2.1,
+    0.479,
+    0.479,
+    1.006,
+    "Unibet"
+   ],
+   [
+    "Boston – Harrogate",
+    "Harrogate câștigă",
+    1.83,
+    0.546,
+    0.546,
+    1.001,
+    "Paddy Power / Sky Bet"
+   ],
+   [
+    "Barnsley – Burton",
+    "Barnsley câștigă",
+    1.77,
+    0.565,
+    0.565,
+    1.0,
+    "Unibet"
+   ],
+   [
+    "Crewe – Tranmere",
+    "Egal",
+    3.75,
+    0.266,
+    0.266,
+    0.999,
+    "Betway"
+   ],
+   [
+    "Millwall – Portsmouth",
+    "Sub 3,5 goluri",
+    1.28,
+    0.779,
+    0.779,
+    0.997,
+    "Unibet"
+   ],
+   [
+    "Hull – Leeds",
+    "Leeds câștigă",
+    1.9,
+    0.524,
+    0.524,
+    0.996,
+    "bet365"
+   ],
+   [
+    "West Bromwich – Preston",
+    "Sub 4,5 goluri",
+    1.15,
+    0.863,
+    0.863,
+    0.996,
+    "Betway"
+   ],
+   [
+    "Bristol City – Stoke",
+    "Sub 3,5 goluri",
+    1.3,
+    0.766,
+    0.766,
+    0.996,
+    "Betway"
+   ]
+  ]
+ }
 }
