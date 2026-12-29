@@ -1,0 +1,29 @@
+name: Robotul de pe bursa (bani virtuali)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['robot/robot.py', 'robot/xg.json', '.github/workflows/robot.yml']
+permissions:
+  contents: write
+concurrency:
+  group: robot
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: robot
+          filter: blob:none
+      - run: python3 robot/robot.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - run: |
+          git config user.name "robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add robot
+          git diff --cached --quiet || (git commit -m "Robot: actualizare" && git pull --rebase && git push)

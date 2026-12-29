@@ -1,0 +1,190 @@
+{
+"England Championship": {
+"meciuri": 23,
+"la": "2026-12-26",
+"echipe": {
+"West Ham": [
+49.34,
+27.72
+],
+"Cardiff": [
+47.07,
+38.45
+],
+"West Brom": [
+43.73,
+27.58
+],
+"Middlesbrough": [
+43.42,
+21.77
+],
+"Southampton": [
+41.6,
+37.49
+],
+"Wolverhampton": [
+41.59,
+19.65
+],
+"Birmingham": [
+40.98,
+33.44
+],
+"Millwall": [
+39.67,
+33.09
+],
+"QPR": [
+38.04,
+29.56
+],
+"Swansea": [
+35.68,
+35.21
+],
+"Norwich": [
+34.38,
+36.5
+],
+"Bolton": [
+34.35,
+40.19
+],
+"Lincoln City": [
+30.76,
+35.91
+],
+"Burnley": [
+30.7,
+43.23
+],
+"Sheffield United": [
+29.69,
+28.8
+],
+"Watford": [
+29.18,
+42.48
+],
+"Preston": [
+28.93,
+40.92
+],
+"Blackburn": [
+28.82,
+39.48
+],
+"Wrexham": [
+27.68,
+27.73
+],
+"Bristol City": [
+27.53,
+37.59
+],
+"Stoke": [
+27.11,
+34.22
+],
+"Portsmouth": [
+26.22,
+29.39
+],
+"Charlton": [
+26.01,
+38.03
+],
+"Derby": [
+25.05,
+49.1
+]
+}
+},
+"England Premier League": {
+"meciuri": 16,
+"la": "2026-12-22",
+"echipe": {
+"Brighton": [
+30.86,
+20.21
+],
+"Man City": [
+28.36,
+17.79
+],
+"Liverpool": [
+27.82,
+20.5
+],
+"Man United": [
+27.62,
+26.91
+],
+"Arsenal": [
+27.01,
+18.52
+],
+"Bournemouth": [
+26.45,
+20.18
+],
+"Leeds": [
+25.18,
+17.58
+],
+"Nottingham": [
+24.91,
+20.26
+],
+"Brentford": [
+24.46,
+25.45
+],
+"Aston Villa": [
+23.85,
+24.95
+],
+"Chelsea": [
+22.44,
+24.69
+],
+"Tottenham": [
+21.87,
+18.84
+],
+"Everton": [
+21.54,
+24.96
+],
+"Fulham": [
+20.92,
+25.6
+],
+"Sunderland": [
+20.92,
+23.39
+],
+"Crystal Palace": [
+20.54,
+30.93
+],
+"Newcastle": [
+19.97,
+24.13
+],
+"Coventry": [
+17.44,
+26.58
+],
+"Ipswich": [
+16.43,
+29.73
+],
+"Hull": [
+16.32,
+23.71
+]
+}
+}
+}
