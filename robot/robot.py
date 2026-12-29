@@ -1,6 +1,6 @@
 """Robotul de pe bursa: pariuri VIRTUALE (100 lei de joaca), niciun ban real.
 Compara cotele de pe bursa SX Bet (dupa comision) cu sansa robotului si anunta pe telefon prin ntfy."""
-import json, math, os, statistics as st, sys, time, urllib.request, datetime as dt
+import json, math, os, statistics as st, sys, time, urllib.request, zoneinfo, datetime as dt
 D = os.path.dirname(os.path.abspath(__file__)); API = 'https://footballoddsapi.com/v1/'; RHO = -0.03999999999999987
 TOPIC = os.environ.get('NTFY_TOPIC') or 'arena-daniel-4d2cc9da9a68'
 BURSE = {'sx', 'polymarket', 'novig', 'betfair'}
@@ -96,12 +96,40 @@ def evalueaza(f):
                                        t=eticheta(tip, L, f['home'], f['away']), p=round(p, 3), pc=round(pc, 3), xg=bool(M), case=len(P), ev=round(c * p, 3)))
     return R
 
-def main():
-    p = D + '/stare.json'; S = json.load(open(p)) if os.path.exists(p) else {'start': 100, 'pariuri': []}; vechi = json.dumps(S)
-    acum = time.time() * 1000; azi = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'); B = S['pariuri']; log = {'la': int(acum)}
+PROFI = ('sx', 'sbobet', 'polymarket', 'novig')
+CASE = {'bet365': 'bet365', 'williamhill': 'William Hill', 'betway': 'Betway', 'flutter': 'Paddy Power / Sky Bet', 'entain': 'Ladbrokes / Coral', 'kambi': 'Unibet'}
+
+def cu_profi(f):
+    """al doilea robot: sansa = parerea profesionistilor (bursa + SBOBET), pariul se pune la casa ramasa cu cota mai mare"""
+    o = f.get('odds') or {}
+    if 'sx' not in o: return []
+    S = {k: piete(o[k]) for k in PROFI if k in o}; C = {k: piete(o[k]) for k in CASE if k in o}; R = []
+    for (L, T) in S['sx']:
+        P = {}
+        for k, m in S.items():
+            c = m.get((L, T))
+            if c and all(x and x >= 1.05 for x in c) and sum(1 / x for x in c) <= 1.08: P[k] = fara_marja(c)
+        if len(P) < 2 or 'sx' not in P: continue
+        for n, tip in enumerate(T):
+            p = st.mean(v[n] for v in P.values())
+            if max(v[n] for v in P.values()) - min(v[n] for v in P.values()) > .04: continue   # nu sunt de acord intre ei
+            B = [(m[(L, T)][n], k) for k, m in C.items() if (L, T) in m and m[(L, T)][n]]
+            if len(B) < 2: continue
+            c, k = max(B)
+            R.append(dict(id=f['fixture_id'], meci=f"{f['home']} – {f['away']}", liga=f['league'], data=f['kickoff'], tip=tip, L=L, c=round(c, 2), casa=CASE[k],
+                          t=eticheta(tip, L, f['home'], f['away']), p=round(p, 3), pc=round(p, 3), profi=len(P), ev=round(c * p, 3)))
+    return R
+
+ROBOTI = [dict(fis='stare.json', nume='Bursa', em='🤖', f=evalueaza, ev=EV_MIN, salut='Robotul de pe bursă a pornit'),
+          dict(fis='stare2.json', nume='Cu profesioniștii', em='🧠', f=cu_profi, ev=1.02, salut='Robotul „Cu profesioniștii” a pornit')]
+zile = {}
+
+def joaca(R, F, log, acum):
+    p = f"{D}/{R['fis']}"; S = json.load(open(p)) if os.path.exists(p) else {'start': 100, 'pariuri': []}; vechi = json.dumps(S)
+    azi = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'); B = S['pariuri']; N = R['nume']
     bani = lambda: round(S['start'] + sum(b['retur'] - b['miza'] for b in B if b['rez']), 2)
+    if not S.get('salut') and '--proba' not in sys.argv: S['salut'] = anunta(f"{R['em']} {R['salut']}", 'Are 100 de lei virtuali. Te anunț când pune un pariu și când iese rezultatul.')
     # 1. rezultate
-    zile = {}
     for b in [b for b in B if not b['rez'] and acum > b['data'] + 105 * 60e3]:
         z = dt.datetime.fromtimestamp(b['data'] / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
         try:
@@ -114,31 +142,33 @@ def main():
         else: continue
         b['rez'] = {1: 'castigat', 0: 'retur', -1: 'pierdut'}[s]; b['retur'] = round(b['miza'] * (b['c'] if s > 0 else 1 - abs(s)), 2)
         cap = {1: f"✅ Câștigat! +{lei(b['retur'] - b['miza'])} lei", 0: '↩️ Banii înapoi', -1: f"❌ Pierdut, −{lei(b['miza'])} lei"}[s]
-        anunta(cap, f"{b['meci']} {b['scor']}\n{b['t']}, cota {r(b['c'])}\nRobotul are {lei(bani())} lei virtuali")
-    # 2. cote noi
-    J = cere('odds?status=prematch'); F = J['fixtures']; A = []
-    log.update(meciuri=len(F), pe_bursa=sum('sx' in (f.get('odds') or {}) for f in F), cu_xg=sum(model(f) is not None for f in F))
+        anunta(cap, f"{b['meci']} {b['scor']}\n{b['t']}, cota {r(b['c'])}\n{R['em']} {N}: are {lei(bani())} lei virtuali")
+    # 2. pariuri noi
+    A = []
     for f in F:
         if acum + 20 * 60e3 < f['kickoff'] < acum + 24 * 3600e3:
-            E = evalueaza(f); A += E
+            E = R['f'](f); A += E
             for b in B:   # cota de dinaintea meciului, ca sa vedem daca a prins una buna
                 if b['id'] == f['fixture_id'] and not b['rez'] and f['kickoff'] < acum + 90 * 60e3:
                     for e in E:
                         if (e['tip'], e['L']) == (b['tip'], b['L']): b['cfin'], b['pfin'] = e['c'], e['pc']
-    A.sort(key=lambda x: -x['ev']); log.update(verificate=len(A), top=[[x['meci'], x['t'], x['c'], x['p'], x['pc'], x['ev']] for x in A[:12]])
+    A.sort(key=lambda x: -x['ev']); log[N] = dict(verificate=len(A), top=[[x['meci'], x['t'], x['c'], x['p'], x['pc'], x['ev'], x.get('casa')] for x in A[:10]])
     for x in A:
-        if not (EV_MIN <= x['ev'] <= EV_MAX and 1.5 <= x['c'] <= 4): continue
+        if not (R['ev'] <= x['ev'] <= EV_MAX and 1.5 <= x['c'] <= 4): continue
         if x['pc'] * x['c'] < .97 or x['id'] in [b['id'] for b in B] or sum(b['ziua'] == azi for b in B) >= PE_ZI: continue
         if '--proba' in sys.argv: continue
         liber = bani() - sum(b['miza'] for b in B if not b['rez']); m = round(bani() * MIZA, 2)
         if m < 1 or m > liber: break
         x.update(ziua=azi, pus=int(acum), miza=m, rez=None, retur=None); B.append(x)
-        ora = dt.datetime.fromtimestamp(x['data'] / 1000, __import__('zoneinfo').ZoneInfo('Europe/London')).strftime('%d.%m, ora %H:%M')
-        anunta(f"🤖 Am pus {lei(m)} lei virtuali", f"{x['meci']} ({ora})\n{x['t']}, cota {r(x['c'])} pe bursă\nȘansa după robot: {round(100 * x['p'])}%")
-    S['bani'] = bani()
-    if not S.get('salut') and '--proba' not in sys.argv: S['salut'] = anunta('🤖 Robotul de pe bursă a pornit', 'Are 100 de lei virtuali. Te anunț când pune un pariu și când iese rezultatul.')
-    json.dump(S, open(p, 'w'), ensure_ascii=False, indent=1); u = D + '/ultima.json'
-    if vechi != json.dumps(S) or not os.path.exists(u) or acum - json.load(open(u))['la'] > 3 * 3600e3 or os.environ.get('GITHUB_EVENT_NAME') == 'push':
+        ora = dt.datetime.fromtimestamp(x['data'] / 1000, zoneinfo.ZoneInfo('Europe/London')).strftime('%d.%m, ora %H:%M')
+        anunta(f"{R['em']} Am pus {lei(m)} lei virtuali", f"{x['meci']} ({ora})\n{x['t']}, cota {r(x['c'])} {'la ' + x['casa'] if x.get('casa') else 'pe bursă'}\nȘansa: {round(100 * x['p'])}%. {N}")
+    S['bani'] = bani(); json.dump(S, open(p, 'w'), ensure_ascii=False, indent=1); return vechi != json.dumps(S)
+
+def main():
+    acum = time.time() * 1000; log = {'la': int(acum)}; F = cere('odds?status=prematch')['fixtures']
+    log.update(meciuri=len(F), pe_bursa=sum('sx' in (f.get('odds') or {}) for f in F), cu_xg=sum(model(f) is not None for f in F))
+    nou = [joaca(R, F, log, acum) for R in ROBOTI]; u = D + '/ultima.json'
+    if any(nou) or not os.path.exists(u) or acum - json.load(open(u))['la'] > 3 * 3600e3 or os.environ.get('GITHUB_EVENT_NAME') == 'push':
         json.dump(log, open(u, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(log, ensure_ascii=False))
 if __name__ == '__main__': main()
