@@ -1,6 +1,27 @@
 {
  "start": 100,
- "pariuri": [],
+ "pariuri": [
+  {
+   "id": 802993162993,
+   "meci": "Wimbledon – Luton",
+   "liga": "England League 1",
+   "data": 1798573500000,
+   "tip": "2",
+   "L": null,
+   "c": 1.57,
+   "casa": "Unibet",
+   "t": "Luton câștigă",
+   "p": 0.65,
+   "pc": 0.65,
+   "profi": 2,
+   "ev": 1.02,
+   "ziua": "2026-12-29",
+   "pus": 1798516825943,
+   "miza": 5.0,
+   "rez": null,
+   "retur": null
+  }
+ ],
  "salut": true,
  "bani": 100
 }
