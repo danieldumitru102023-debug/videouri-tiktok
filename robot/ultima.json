@@ -1,5 +1,5 @@
 {
- "la": 1798502699816,
+ "la": 1798502981759,
  "meciuri": 655,
  "pe_bursa": 155,
  "cu_xg": 45,
@@ -12,6 +12,14 @@
    0.207,
    0.181,
    1.154
+  ],
+  [
+   "Everton – Manchester City",
+   "Everton cu handicap 0",
+   4.29,
+   0.261,
+   0.222,
+   1.121
   ],
   [
    "West Bromwich – Preston",
@@ -28,14 +36,6 @@
    0.159,
    0.132,
    1.117
-  ],
-  [
-   "Everton – Manchester City",
-   "Everton cu handicap 0",
-   4.16,
-   0.261,
-   0.222,
-   1.086
   ],
   [
    "West Bromwich – Preston",
@@ -94,12 +94,12 @@
    1.068
   ],
   [
-   "West Bromwich – Preston",
-   "Preston câștigă",
-   8.62,
-   0.123,
-   0.119,
-   1.064
+   "Everton – Manchester City",
+   "Everton cu handicap +0,5",
+   2.45,
+   0.434,
+   0.4,
+   1.065
   ]
  ]
 }
