@@ -1,18 +1,27 @@
 {
- "la": 1798516825943,
- "meciuri": 655,
+ "la": 1798527477924,
+ "meciuri": 657,
  "pe_bursa": 159,
- "cu_xg": 45,
+ "cu_xg": 46,
  "Bursa": {
-  "verificate": 1536,
+  "verificate": 1520,
   "top": [
    [
     "Everton – Manchester City",
     "Everton câștigă",
-    5.63,
-    0.204,
-    0.177,
-    1.146,
+    5.59,
+    0.206,
+    0.181,
+    1.151,
+    null
+   ],
+   [
+    "Bristol City – Stoke",
+    "Bristol City cu handicap -1",
+    6.96,
+    0.162,
+    0.136,
+    1.126,
     null
    ],
    [
@@ -26,20 +35,20 @@
    ],
    [
     "Bristol City – Stoke",
-    "Bristol City cu handicap -1",
-    6.9,
-    0.159,
-    0.133,
-    1.098,
+    "Bristol City câștigă",
+    3.28,
+    0.33,
+    0.306,
+    1.082,
     null
    ],
    [
-    "West Bromwich – Preston",
-    "Peste 4 goluri",
-    5.47,
-    0.2,
-    0.169,
-    1.096,
+    "Norwich – Charlton",
+    "Charlton câștigă",
+    5.92,
+    0.183,
+    0.166,
+    1.081,
     null
    ],
    [
@@ -52,72 +61,54 @@
     null
    ],
    [
-    "Bristol City – Stoke",
-    "Bristol City câștigă",
-    3.27,
-    0.329,
-    0.305,
-    1.076,
-    null
-   ],
-   [
-    "Everton – Manchester City",
-    "Everton cu handicap +0,5",
-    2.48,
-    0.431,
-    0.396,
+    "Swansea – QPR",
+    "QPR câștigă",
+    3.51,
+    0.304,
+    0.281,
     1.07,
     null
    ],
    [
-    "Norwich – Charlton",
-    "Charlton câștigă",
-    6.15,
-    0.174,
-    0.154,
-    1.068,
+    "Bristol City – Stoke",
+    "Bristol City cu handicap 0",
+    2.33,
+    0.457,
+    0.425,
+    1.067,
     null
    ],
    [
-    "Swansea – QPR",
-    "QPR câștigă",
-    3.51,
-    0.303,
-    0.28,
+    "Bristol City – Stoke",
+    "Bristol City cu handicap -1,5",
+    8.44,
+    0.126,
+    0.106,
     1.066,
     null
    ],
    [
-    "West Bromwich – Preston",
-    "Peste 3,5 goluri",
-    3.22,
-    0.331,
-    0.301,
-    1.065,
+    "Bristol City – Stoke",
+    "Bristol City cu handicap -0,5",
+    3.26,
+    0.326,
+    0.3,
+    1.06,
     null
    ]
   ]
  },
  "Cu profesioniștii": {
-  "verificate": 723,
+  "verificate": 719,
   "top": [
    [
-    "Wimbledon – Luton",
-    "Luton câștigă",
-    1.57,
-    0.65,
-    0.65,
-    1.02,
+    "Tottenham – Brighton",
+    "Brighton câștigă",
+    2.38,
+    0.43,
+    0.43,
+    1.023,
     "Unibet"
-   ],
-   [
-    "Swindon – Exeter",
-    "Egal",
-    3.4,
-    0.298,
-    0.298,
-    1.013,
-    "bet365"
    ],
    [
     "Everton – Manchester City",
@@ -125,44 +116,26 @@
     4.6,
     0.219,
     0.219,
-    1.006,
+    1.009,
+    "Unibet"
+   ],
+   [
+    "Middlesbrough – Bolton",
+    "Bolton cu handicap +1,5",
+    1.88,
+    0.534,
+    0.534,
+    1.004,
     "Unibet"
    ],
    [
     "Sheffield Wednesday – Mansfield",
     "Sub 3,5 goluri",
     1.53,
-    0.655,
-    0.655,
-    1.004,
+    0.653,
+    0.653,
+    1.002,
     "Betway"
-   ],
-   [
-    "Walsall – Chesterfield",
-    "Chesterfield câștigă",
-    2.6,
-    0.385,
-    0.385,
-    1.0,
-    "Ladbrokes / Coral"
-   ],
-   [
-    "Barnsley – Burton",
-    "Barnsley câștigă",
-    1.77,
-    0.565,
-    0.565,
-    0.999,
-    "Unibet"
-   ],
-   [
-    "Hull – Leeds",
-    "Leeds câștigă",
-    1.91,
-    0.523,
-    0.523,
-    0.998,
-    "Ladbrokes / Coral"
    ],
    [
     "Everton – Manchester City",
@@ -170,8 +143,17 @@
     5.75,
     0.174,
     0.174,
-    0.998,
+    1.0,
     "Unibet"
+   ],
+   [
+    "Stockport – Huddersfield",
+    "Sub 5,5 goluri",
+    1.06,
+    0.939,
+    0.939,
+    0.998,
+    "Betway"
    ],
    [
     "Blackpool – Bradford",
@@ -179,17 +161,35 @@
     3.6,
     0.277,
     0.277,
-    0.997,
+    0.998,
     "bet365"
    ],
    [
-    "Cambridge – Doncaster",
-    "Doncaster cu handicap +0,5",
-    1.82,
-    0.546,
-    0.546,
+    "Millwall – Portsmouth",
+    "Millwall câștigă",
+    2.02,
+    0.494,
+    0.494,
+    0.997,
+    "Unibet"
+   ],
+   [
+    "Swindon – Exeter",
+    "Egal",
+    3.3,
+    0.302,
+    0.302,
     0.996,
-    "bet365"
+    "Unibet"
+   ],
+   [
+    "Wycombe – Stevenage",
+    "Sub 4,5 goluri",
+    1.13,
+    0.879,
+    0.879,
+    0.995,
+    "Betway"
    ]
   ]
  }

@@ -20,6 +20,26 @@
    "miza": 5.0,
    "rez": null,
    "retur": null
+  },
+  {
+   "id": 708634364959,
+   "meci": "Tottenham – Brighton",
+   "liga": "England Premier League",
+   "data": 1798572600000,
+   "tip": "2",
+   "L": null,
+   "c": 2.38,
+   "casa": "Unibet",
+   "t": "Brighton câștigă",
+   "p": 0.43,
+   "pc": 0.43,
+   "profi": 3,
+   "ev": 1.023,
+   "ziua": "2026-12-29",
+   "pus": 1798527477924,
+   "miza": 5.0,
+   "rez": null,
+   "retur": null
   }
  ],
  "salut": true,
