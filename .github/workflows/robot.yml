@@ -1,11 +1,7 @@
 name: Robotul de pe bursa (bani virtuali)
+# OPRIT 29 dec 2026, cerut de Daniel. Pornire doar manuala.
 on:
-  schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['robot/robot.py', 'robot/xg.json', '.github/workflows/robot.yml']
 permissions:
   contents: write
 concurrency:
